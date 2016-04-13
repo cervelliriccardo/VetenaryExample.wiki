@@ -4,27 +4,15 @@ At the same time i tried to use jSon query to retrieve data from database.
 
 ## **Database:**
 For database design i used a naming convention to have unique tables and columns names. Each table has a name prefix of 4 characters; this prefix must be unique. Every column of a table must start with his prefix, so every column name will be unique in the entire database.
-The columns used for tables relation have name formed by the master table prefix and the detail table prefix.
-Following an example:
+The columns used for tables relation have name formed by the master table prefix and the detail table prefix.  
+Following an example:  
+![DB naming](https://github.com/cervelliriccardo/VetenaryExample/blob/master/ScriptDB/BdNameEs.JPG)
 
-```sql
-CREATE TABLE [dbo].[ANIM_ANIMAL](
-	[ANIM_ID_PK] [int] IDENTITY(1,1) NOT NULL,
-	[ANIM_CUST_ID] [int] NOT NULL,
-	[ANIM_NAME] [nvarchar](20) NOT NULL,
-	[ANIM_ANMT_ID] [int] NOT NULL,
-	[ANIM_BIRTHDATE] [datetime] NULL,
-	[ANIM_LASTMODIFIEDDATE] [datetime] NOT NULL,
-	[ANIM_LASTMODIFIEDBY] [int] NOT NULL,
-	[ANIM_DELETEDDATE] [datetime] NULL,
-	[ANIM_VALIDITYSTARTDATE] [datetime] NULL,
-	[ANIM_VALIDITYENDDATE] [datetime] NULL,
-```
 In order to have many table with common columns (used for developing optimization in this example), i created all the tables with 5 common system columns: _LASTMODIFIEDDATE, LASTMODIFIEDBY, DELETEDDATE, VALIDITYSTARTDATE, VALIDITYENDDATE._
 There is no sense to have validitystartdate, validityenddate for Customer, Animal or Treatments tabel, but for this example we must apply some fantasy.
 
 The Database scheme is following:
-
+![Database Schema](https://github.com/cervelliriccardo/VetenaryExample/blob/master/ScriptDB/DBdiagram.png)
 
 ```sql
 FUNCTION GetAnimalsByCustomer (CustomerId_P  IN NUMBER)
