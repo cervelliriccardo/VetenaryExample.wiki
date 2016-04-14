@@ -10,8 +10,8 @@ The Database scheme is following:
 ![Database Schema](https://github.com/cervelliriccardo/VetenaryExample/blob/master/ScriptDB/DBdiagram.png)
 
 ##jSon query
-The idea was to select records from main table (such Customer) and for each row, store the related rows of the detail tables in a single column in a jSon string format. T do that i realize a function for each details table that returns a jSon string 
-
+The idea was to select records from main table (such Customer) and, for each row, store the related rows of the detail tables in a single column in a jSon string format. To do that i created a function, for each detail table, that take as input a key value for the master table and returns a jSon string of the n-records related to that key.  
+In Oracle there's no native support for jSon, so i had to write down the jSon string manually like following:
 ```sql
 FUNCTION GetAnimalsByCustomer (CustomerId_P  IN NUMBER)
       RETURN CLOB
