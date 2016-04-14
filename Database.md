@@ -3,8 +3,8 @@ The columns used for tables relation have name formed by the master table prefix
 Following an example:  
 ![DB naming](https://github.com/cervelliriccardo/VetenaryExample/blob/master/ScriptDB/BdNameEs.JPG)
 
-In order to have many table with common columns (used for developing optimization in this example), i created all the tables with 5 common system columns: _LASTMODIFIEDDATE, LASTMODIFIEDBY, DELETEDDATE, VALIDITYSTARTDATE, VALIDITYENDDATE._
-There is no sense to have validitystartdate, validityenddate for Customer, Animal or Treatments tabel, but for this example we must apply some fantasy.
+In order to have many table with common columns (used for developing optimization in this example), i created all the tables with 5 common system columns: _LASTMODIFIEDDATE, LASTMODIFIEDBY, DELETEDDATE, VALIDITYSTARTDATE, VALIDITYENDDATE._  
+**_There is no sense to have validitystartdate, validityenddate for Customer, Animal or Treatments tables, but for this example we must have some fantasy._**
 
 The Database scheme is following:
 ![Database Schema](https://github.com/cervelliriccardo/VetenaryExample/blob/master/ScriptDB/DBdiagram.png)
