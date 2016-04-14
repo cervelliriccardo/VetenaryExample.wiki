@@ -19,7 +19,7 @@ FUNCTION GetAnimalsByCustomer (CustomerId_P  IN NUMBER)
       jSonResult   CLOB;
    BEGIN
       SELECT    '['
-             || DBMS_XMLGEN.CONanimERT (
+             || DBMS_XMLGEN.CONVERT (
                    EXTRACT (
                       XMLAGG (
                          XMLELEMENT (
@@ -67,4 +67,43 @@ FUNCTION GetAnimalsByCustomer (CustomerId_P  IN NUMBER)
         INTO jSonResult
         FROM ANIM_ANIMAL anim
        WHERE     anim.ANIM_CUST_ID = CustomerId_P 
+```
+
+In Sql Server 2016 the correspondent query is:
+```sql
+ALTER FUNCTION [dbo].[GetAnimalsByCustomer] 
+(
+	@CustomerId int
+)
+RETURNS nvarchar(max)
+AS
+BEGIN
+	DECLARE @Result nvarchar(max)
+
+	SELECT @Result = (Select 
+		anim.ANIM_ID_PK as [ANIM_ID_PK], 
+		anim.ANIM_NAME as [ANIM_NAME],
+		anim.ANIM_CUST_ID as [ANIM_CUST_ID],
+		anim.ANIM_ANMT_ID as [ANIM_ANMT_ID],
+		anmt.ANMT_ID_PK as [AnimalType.ANMT_ID_PK],
+		anmt.ANMT_DESCRIPTION as [AnimalType.ANMT_DESCRIPTION],
+		anim.ANIM_BIRTHDATE as [ANIM_BIRTHDATE],
+		convert(date,anim.ANIM_VALIDITYSTARTDATE) as [VALIDITYSTARTDATE],
+		convert(date,anim.ANIM_VALIDITYENDDATE) as [VALIDITYENDDATE],
+		convert(date,anim.ANIM_LASTMODIFIEDDATE) as [LASTMODIFIEDDATE],
+		anim.ANIM_LASTMODIFIEDBY as [LASTMODIFIEDBY],
+		json_query(dbo.GetUserJsonstring(anim.ANIM_LASTMODIFIEDBY)) as [lastModifiedByUser],
+		convert(date,anim.ANIM_DELETEDDATE) as [DELETEDDATE],
+		json_query([dbo].[GetTreatmentByAnimal](anim.ANIM_ID_PK)) as [Treatments]		
+	  from ANIM_ANIMAL anim 
+	  join ANMT_ANIMALTYPE anmt on anim.ANIM_ANMT_ID = anmt.ANMT_ID_PK 
+	 where anim.ANIM_CUST_ID = @CustomerId 
+	for json path, INCLUDE_NULL_VALUES);
+	
+	if (@Result is null) 
+	Begin
+		set @Result = '[]';
+	End;
+	RETURN @Result;
+END
 ```
