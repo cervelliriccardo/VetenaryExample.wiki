@@ -9,6 +9,9 @@ There is no sense to have validitystartdate, validityenddate for Customer, Anima
 The Database scheme is following:
 ![Database Schema](https://github.com/cervelliriccardo/VetenaryExample/blob/master/ScriptDB/DBdiagram.png)
 
+##jSon query
+The idea was to select records from main table (such Customer) and for each row, store the related rows of the detail tables in a single column in a jSon string format. T do that i realize a function for each details table that returns a jSon string 
+
 ```sql
 FUNCTION GetAnimalsByCustomer (CustomerId_P  IN NUMBER)
       RETURN CLOB
