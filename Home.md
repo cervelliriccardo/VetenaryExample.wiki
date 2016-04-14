@@ -3,7 +3,7 @@ In this example I would share technics used for a project at work. I had to real
 At the same time i tried to use jSon query to retrieve data from database.
 
 ## [**Database**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
-Realizing this demo i discover that next SqlServer 2016 version will have native support for jSon query, so i decided to use this evalueting vertion to design my db.
+Realizing this demo i discover that next SQL Server 2016 version will have native support for jSon query, so i decided to use this evalueting vertion to design my db.
 In the Database page there is description of tecniques i applied for database.  
 [DataBase](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
 
