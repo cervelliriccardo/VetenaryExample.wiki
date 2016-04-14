@@ -8,8 +8,8 @@ Realizing this demo i discover that next SQL Server 2016 version will have nativ
 In the Database page there is description of tecniques i applied for database.  
 [DataBase](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
 
-## [**Entity data model**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)  
-The entity data model is realized by class that maps database tables. Those classes implements 
+## [**Entity data model**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Entity-data-model)  
+The entity data model is realized by classes that map database tables. These classes implements
 
 ## [**Windows application**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
 
