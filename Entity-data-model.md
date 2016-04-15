@@ -450,3 +450,59 @@ Following some code:
         #endregion
     }
 ```
+###IBaseEntity
+```csharp
+/// <summary>
+    /// Interface for the entity model. It gives access to common fields, at entity state, at tabel prefix, at validity state.
+    /// Gives some functionality to ResetTransactionState, CloneSystemData, and raise event PropertyChanging and PropertyChanged  
+    /// </summary>
+    public interface IBaseEntity
+    {
+        bool inTxn { get; set; }
+        DateTime? validityStartDate { get; set; }
+        DateTime? validityEndDate { get; set; }
+        int? lastModifiedBy { get; set; }
+        DateTime? lastModifiedDate { get; set; }
+        DateTime? deletedDate { get; set; }
+        User lastModifiedByUser { get; set; }
+        ObjectState CurrentState { get; set; }
+        string TablePrefix { get; set; }
+        bool isValid();
+        void ResetTransactionState();
+        void CloneSystemData(IBaseEntity cloned);
+        event PropertyChangedEventHandler PropertyChanged;
+        event PropertyChangingEventHandler PropertyChanging;
+    }
+```
+###MyEntityBase
+```csharp
+/// <summary>
+    /// Abstract class inherited from the entity model, it provides events for PropertyChanging and PropertyChanged
+    /// </summary>
+    public abstract class MyEntityBase : INotifyPropertyChanged, INotifyPropertyChanging
+    {
+        [Category("ClassEvent")]
+        [Description("Notify property changed")]
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        [Category("ClassEvent")]
+        [Description("Notify property changeding")]
+        public event PropertyChangingEventHandler PropertyChanging;
+
+        protected void OnPropertyChanged([CallerMemberName] String caller = null)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(caller));
+            }
+        }
+
+        protected void OnPropertyChanging([CallerMemberName] String caller = null)
+        {
+            if (PropertyChanging != null)
+            {
+                PropertyChanging(this, new PropertyChangingEventArgs(caller));
+            }
+        }       
+    }
+```
