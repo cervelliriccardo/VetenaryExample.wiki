@@ -87,7 +87,7 @@ Following some code:
 ###BaseEntityData
 ```csharp
     /// <summary>
-    /// This class contains standard information for historicized records and data validity control
+    /// This class contains standard information for data validity control
     /// </summary>
     public abstract class BaseEntityData
     {
@@ -217,7 +217,7 @@ Following some code:
             }
         }
         /// <summary>
-        /// In Base entity calss i couldn't know if generics T extends or less BaseEntityData, 
+        /// In Base entity class i couldn't know if generics T extends or less BaseEntityData, 
         /// so i provided the property that uses reflection to read the value of the validityEndDate field if present, 
         /// otherwise it returns null
         /// </summary>
@@ -477,7 +477,7 @@ Following some code:
 ###IBaseEntity
 ```csharp
     /// <summary>
-    /// Interface for the entity model. It gives access to common fields, at entity state, at tabel prefix, at validity state.
+    /// Interface for the entity model. It gives access to common fields, at entity state, at table prefix, at validity state.
     /// Gives some functionality to ResetTransactionState, CloneSystemData, and raise event PropertyChanging and PropertyChanged  
     /// </summary>
     public interface IBaseEntity
