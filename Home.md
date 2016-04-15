@@ -1,10 +1,10 @@
-# **Prefase**
-In this example I would share technics used for a project at work. I had to realize a VB.net windows form application storing data in an Oracle server. I can’t use entity framework or other recent developing technics, so I realize manually an entity data model and context trying to maximize code reusing. 
+# **Preface**
+In this example I would share techniques used for a project at work. I had to realize a VB.net windows form application storing data in an Oracle server. I can’t use entity framework or other recent developing techniques, so I realize manually an entity data model and context trying to maximize code reusing. 
 At the same time i tried to use jSon query to retrieve data from database.  
 For this example i realized a c# windows form application managing a veterinary surgery. It registers information for customers, animals owned by customers, animal type, treatment done to animals and treatment type.
 
 ## [**Database**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
-Realizing this demo i discover that next SQL Server 2016 version will have native support for jSon query, so i decided to use this evaluating vertion to design my db.  
+Realizing this demo i discover that next SQL Server 2016 version will have native support for jSon query, so i decided to use this evaluating version to design my db.  
 In the Database page there is description of techniques i applied for database.
 [DataBase](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
 
