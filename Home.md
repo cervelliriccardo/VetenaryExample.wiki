@@ -4,13 +4,13 @@ At the same time i tried to use jSon query to retrieve data from database.
 For this example i realized a c# windows form application managing a veterinary surgery. It registers information for customers, animals owned by customers, animal type, treatment done to animals and treatment type.
 
 ## [**Database**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
-Realizing this demo i discover that next SQL Server 2016 version will have native support for jSon query, so i decided to use this evalueting vertion to design my db.
-In the Database page there is description of tecniques i applied for database.  
+Realizing this demo i discover that next SQL Server 2016 version will have native support for jSon query, so i decided to use this evalueting vertion to design my db.  
+In the Database page there is description of tecniques i applied for database.
 [DataBase](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
 
 ## [**Entity data model**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Entity-data-model)  
-Entity data model implements IEditableObject to manage transaction and datasource objects (backup data before edit and then commit or rollback the change). Implements ICloneable to give clone functionality and IEquatable to give compare functionality. Implements IBaseEntity for have access to common fields and functionality for all the entity in the model.
-In the Database page there is description of tecniques i applied.  
+Entity data model implements IEditableObject to manage transaction and datasource objects (backup data before edit and then commit or rollback the change). Implements ICloneable to give clone functionality and IEquatable to give compare capabilitis. It implements IBaseEntity for have access to common fields and functionality for all the entity in the model.  
+In the Entity page there is description of tecniques i applied.
 [Entity data model](https://github.com/cervelliriccardo/VetenaryExample/wiki/Entity-data-model)
 
 ## [**Windows application**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
