@@ -1,4 +1,4 @@
-Entity data model implements IEditableObject to manage transaction and datasource objects (backup data before edit and then commit or rollback the change). Implements ICloneable to give clone functionality and IEquatable to give compare functionality. Implements IBaseEntity for have access to common fields and functionality for all the entity in the model.
+Entity data model implements IEditableObject to manage transaction and datasource objects (backup data before edit and then commit or rollback the change). Implements ICloneable to give clone functionality and IEquatable to give compare capabilities. It implements IBaseEntity for have access to common fields and functionality for all the entity in the model.  
 
 My purpose was to avoid to write code for reading from, and writing into, database for the common fields for all the entities. So through use of base class that has common fields, an interface to access this common property and capabilities, and inheritance of all the entity i just write this code in the base class.  
 Following some code:
