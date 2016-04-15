@@ -185,7 +185,7 @@ Following some code:
 
         #region Proprietà di sistema
         /// <summary>
-        /// In Base entity calss i couldn't know if generics T extends or less BaseEntityData, 
+        /// In Base entity class i couldn't know if generics T extends or less BaseEntityData, 
         /// so i provided the property that uses reflection to read the value of the validityStartDate field if present, 
         /// otherwise it returns null
         /// </summary>
