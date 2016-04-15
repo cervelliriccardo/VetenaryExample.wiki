@@ -4,7 +4,7 @@ My purpose was to avoid to write code for reading from, and writing into, databa
 Following some code:
 
 ```csharp
-/// <summary>
+    /// <summary>
     /// Animal entity. Extends BaseEntity with Animal.EntityData table's model. 
     /// Implements ICloneable to give clone functionality and IEquatable to give compare functionality
     /// </summary>
@@ -130,6 +130,7 @@ Following some code:
     /// It extends MyEntityBase to Notify Property Changing and Changed
     /// It implements IEditableObject to manage transaction and datasource objects
     /// It implements IBaseEntity for have access to common fields and functionality for all the entity in the model
+    /// It provides events for PropertyChanging and PropertyChanged
     /// </summary>
     /// <typeparam name="T">Is the class type of the structure for data encapsulation. 
     /// IT MAY EXTENDS OR NOT THE ABSTRACT CLASS BaseEntityData that has the common field  
@@ -140,7 +141,7 @@ Following some code:
     /// deletedDate
     /// lastModifiedByUser
     /// If the database's table has all or some of this fields, T extends BaseEntityData otherwise it doesn't extend it</typeparam>
-    public abstract class BaseEntity<T> : MyEntityBase, IEditableObject
+    public abstract class BaseEntity<T> : IEditableObject, INotifyPropertyChanged, INotifyPropertyChanging
         , IBaseEntity where T : new()
     {
         #region LocalMembers
@@ -154,6 +155,13 @@ Following some code:
         private T BackupData;
         //the object is in transaction?
         private bool _inTxn = false;
+        [Category("ClassEvent")]
+        [Description("Notify property changed")]
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        [Category("ClassEvent")]
+        [Description("Notify property changeding")]
+        public event PropertyChangingEventHandler PropertyChanging;
         #endregion
 
         #region Constructor
@@ -448,6 +456,22 @@ Following some code:
             cloned.CurrentState = this.CurrentState;
         }
         #endregion
+        #region INotifyPropertyChanged, INotifyPropertyChanging
+        protected void OnPropertyChanged([CallerMemberName] String caller = null)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(caller));
+            }
+        }
+        protected void OnPropertyChanging([CallerMemberName] String caller = null)
+        {
+            if (PropertyChanging != null)
+            {
+                PropertyChanging(this, new PropertyChangingEventArgs(caller));
+            }
+        }
+        #endregion
     }
 ```
 ###IBaseEntity
@@ -472,37 +496,5 @@ Following some code:
         void CloneSystemData(IBaseEntity cloned);
         event PropertyChangedEventHandler PropertyChanged;
         event PropertyChangingEventHandler PropertyChanging;
-    }
-```
-###MyEntityBase
-```csharp
-/// <summary>
-    /// Abstract class inherited from the entity model, it provides events for PropertyChanging and PropertyChanged
-    /// </summary>
-    public abstract class MyEntityBase : INotifyPropertyChanged, INotifyPropertyChanging
-    {
-        [Category("ClassEvent")]
-        [Description("Notify property changed")]
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        [Category("ClassEvent")]
-        [Description("Notify property changeding")]
-        public event PropertyChangingEventHandler PropertyChanging;
-
-        protected void OnPropertyChanged([CallerMemberName] String caller = null)
-        {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(caller));
-            }
-        }
-
-        protected void OnPropertyChanging([CallerMemberName] String caller = null)
-        {
-            if (PropertyChanging != null)
-            {
-                PropertyChanging(this, new PropertyChangingEventArgs(caller));
-            }
-        }       
     }
 ```
