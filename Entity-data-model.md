@@ -86,7 +86,7 @@ Following some code:
 ```
 ###BaseEntityData
 ```csharp
-/// <summary>
+    /// <summary>
     /// This class contains standard information for historicized records and data validity control
     /// </summary>
     public abstract class BaseEntityData
@@ -115,7 +115,7 @@ Following some code:
 ```
 ###BaseEntity
 ```csharp
-/// <summary>
+    /// <summary>
     /// Enumeration for the object state
     /// </summary>
     public enum ObjectState
@@ -476,7 +476,7 @@ Following some code:
 ```
 ###IBaseEntity
 ```csharp
-/// <summary>
+    /// <summary>
     /// Interface for the entity model. It gives access to common fields, at entity state, at tabel prefix, at validity state.
     /// Gives some functionality to ResetTransactionState, CloneSystemData, and raise event PropertyChanging and PropertyChanged  
     /// </summary>
