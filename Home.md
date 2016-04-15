@@ -10,7 +10,7 @@ In the Database page there is description of tecniques i applied for database.
 
 ## [**Entity data model**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Entity-data-model)  
 Entity data model implements IEditableObject to manage transaction and datasource objects (backup data before edit and then commit or rollback the change). Implements ICloneable to give clone functionality and IEquatable to give compare functionality. Implements IBaseEntity for have access to common fields and functionality for all the entity in the model.
-In the Database page there is description of tecniques i applied.
+In the Database page there is description of tecniques i applied.  
 [Entity data model](https://github.com/cervelliriccardo/VetenaryExample/wiki/Entity-data-model)
 
 ## [**Windows application**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
