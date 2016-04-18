@@ -127,3 +127,5 @@ public partial class frmBaseListDetail : Form
         #endregion
     }
 ```
+The customers form inherits from frmBaseListDetail and has this appearance:  
+![CustomersForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmCustomers.JPG)
