@@ -2,6 +2,7 @@ The application is a Windows form type. It is a simple crud application so, many
 
 ##frmBaseListDetail
 This is the BaseListDetail form design:  
+
 ![BaseListDetail](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmBaseListDetail.JPG)
 
 And this is some code:  
@@ -126,11 +127,15 @@ public partial class frmBaseListDetail : Form
         }
         #endregion
     }
-```
+```  
+
 The customers form inherits from frmBaseListDetail and has this appearance:  
+
 ![CustomersForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmCustomers.JPG)
-![CustomersFormDetails](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmCustomersDet.JPG)
-Here some cose for customers form:  
+![CustomersFormDetails](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmCustomersDet.JPG)  
+
+Here some code for customers form:  
+
 ```csharp
 public partial class frmCustomers : VetExample.Base.frmBaseListDetail
     {
@@ -344,9 +349,11 @@ public partial class frmCustomers : VetExample.Base.frmBaseListDetail
             e.NewObject = newTreat;
         }
         #endregion        
-```
+```  
+
 ##frmBaseSimpleEdit
 This is the frmBaseSimpleEdit form design:  
+
 ![BaseSimpleEdit](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmBaseSimpleEdit.JPG)
 
 And this is some code:  
@@ -419,10 +426,13 @@ public partial class frmBaseSimpleEdit : Form
         }
         #endregion        
     }
-```
+```  
+
 The frmAnimal form inherits from frmBaseSimpleEdit and has this appearance:  
-![AnimalForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmAnimal.JPG)
-Here some cose for customers form:  
+
+![AnimalForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmAnimal.JPG)  
+
+Here some code for customers form:  
 ```csharp
 public partial class frmAnimal : VetExample.Base.frmBaseSimpleEdit
     {
