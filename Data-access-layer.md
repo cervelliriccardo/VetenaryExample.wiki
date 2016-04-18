@@ -3,6 +3,8 @@ To save code writing i realized a mechanism to add parameters at put data comman
 Some code is following:
 
 ###BaseDAL
+when read data from db and populate the entities, his property are set, so the entities state change to "edit". In this case the entity are not changed, them are set for the first initialization, so all the entities in the maps must be restored to view.  
+To do this i realized, in the base class, a function that recursively resets all the objects and lists in the context.
 ```csharp
 public enum SystemFields
     {
