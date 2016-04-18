@@ -84,11 +84,6 @@ public partial class frmBaseListDetail : Form
             panel1.Focus();
             ViewEditing.MoveTo(oViewEditing, mainBindingSource, (Button)sender, panel1);
         }
-        private void btnFirst_Click(object sender, EventArgs e)
-        {
-            panel1.Focus();
-            ViewEditing.MoveTo(oViewEditing, mainBindingSource, (Button)sender, panel1);
-        }
         private void btnReload_Click(Object sender, EventArgs e)
         {
             try
@@ -108,28 +103,6 @@ public partial class frmBaseListDetail : Form
                     {
                         ButtonReloadClicked(sender, e);
                     }
-                }
-            }
-            catch (Exception ex)
-            {
-                Display.ShowError(ex.Message);
-            }
-            finally
-            {
-                Display.ShowWaitCursor(this, false);
-            }
-        }
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                panel1.Focus();
-                Display.ShowWaitCursor(this, true);
-                if (Display.CheckInEditMode(this, oViewEditing))
-                    return;
-                if (ButtonDeleteClicked != null)
-                {
-                    ButtonDeleteClicked(sender, e);
                 }
             }
             catch (Exception ex)
