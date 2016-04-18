@@ -17,5 +17,6 @@ In the Entity page there is description of techniques i applied.
 This is the library used to connect to database and read and write data.  
 To save code writing i realized a mechanism to add parameters at put data commands by using the base class function and an enumerator to select which fields we want to send to db.  
 In the Data access layer page there is description of techniques i applied. [Data access layer](https://github.com/cervelliriccardo/VetenaryExample/wiki/Data-access-layer)  
-## [**Windows application**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
-
+## [**Application forms**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Application-forms)
+The application is a Windows form type. It is a simple crud application so, many forms have design and functionality in common. I created two kind of base forms, one for the simplest module that manage single table data, and another for the forms that show a list of main entity and manage the detail for these entities and for related ones.  
+In the Application forms page there is description of techniques i applied. [Application forms](https://github.com/cervelliriccardo/VetenaryExample/wiki/Application-forms)  
