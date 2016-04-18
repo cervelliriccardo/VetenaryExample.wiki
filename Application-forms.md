@@ -129,3 +129,219 @@ public partial class frmBaseListDetail : Form
 ```
 The customers form inherits from frmBaseListDetail and has this appearance:  
 ![CustomersForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmCustomers.JPG)
+![CustomersFormDetails](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmCustomersDet.JPG)
+Here some cose for customers form:  
+```csharp
+public partial class frmCustomers : VetExample.Base.frmBaseListDetail
+    {
+        #region LocalMembers
+        CustomerBLL custBll = new CustomerBLL();
+
+        public Customer CurrentElement
+        {
+            get { return (Customer)CurrEl; }
+            set { CurrEl = value; }
+        }
+        #endregion
+        #region GUI
+        public frmCustomers()
+        {
+            try
+            {
+                Initialize();
+            }
+            catch (Exception ex)
+            {
+                Display.ShowError(ex.Message);
+            }
+        }
+        private void Initialize()
+        {
+            this.InitializeComponent();
+            this.mainBindingSource = customerBindingSource;
+            //Controls initialization to validate on saving
+            ControlsToCheck = new object[] {
+                tbName,
+                tbSurname
+            };
+
+            ViewEditingStatusChanged += onViewEditingStatusChanged;
+            ButtonReloadClicked += onButtonReloadClicked;
+            ButtonNewClicked += onButtonNewClicked;
+            ButtonDeleteClicked += onButtonDeleteClicked;
+            ButtonCancelClicked += onButtonCancelClicked;
+            ButtonRestoreClicked += onButtonRestoreClicked;
+            ButtonSaveClicked += onButtonSaveClicked;
+            JustValidCheckedChanged += onJustValidCheckedChanged;
+            CurrElPropertyChanged += onCurrElPropertyChanged;
+            tcListDetail.SelectedIndexChanged += ChangeTabControlPage;
+            dgvCustomers.CellFormatting += grid_CellFormatting;
+            dgvAnimals.CellFormatting += grid_CellFormatting;
+            dgvTreatments.CellFormatting += grid_CellFormatting;
+        }       
+        #endregion
+        #region DataLoader
+        private void RefreshCustomers(bool reload)
+        {
+            try
+            {
+                bool result = !reload;
+                if (reload)
+                {
+                    result = custBll.GetAllCustomersFull(ckiJustValid.Checked);
+                }
+                if (result)
+                {
+                    if (custBll.customers != null)
+                    {
+                        customerBindingSource.DataSource = custBll.customers;
+                        if (customerBindingSource.Current != null)
+                            CurrentElement = (Customer)customerBindingSource.Current;
+
+                        dgvCustomers.ReadOnly = true;
+                        tsslFound.Text = custBll.customers.Count.ToString();
+                        SetGui4UserProfile();
+                    }
+                }
+            }
+            .
+            .
+        }
+        #endregion
+        #region Action
+        #region Customers
+        private void onCurrElPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+
+        }
+        private void onJustValidCheckedChanged(object sender, EventArgs e)
+        {
+            RefreshCustomers(true);
+        }
+        private void onButtonSaveClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                Display.ShowWaitCursor(this, true);
+                bool retOp = false;
+
+                if (oViewEditing.actualStatus == state.edit)
+                {
+                    retOp = custBll.UpdateFull(CurrentElement);
+                }
+                else if (oViewEditing.actualStatus == state.insert)
+                {
+                    retOp = custBll.SaveFull(CurrentElement);
+                }
+                if (retOp)
+                {
+                    oViewEditing.actualStatus = state.view;
+                    ViewEditing.ResetErrorMessages(ControlsToCheck);
+                    onButtonReloadClicked(sender, e);
+                    Display.ShowMessage(Properties.Resources.ProperlySaved);
+                }
+                else {
+                    Display.ShowError(Properties.Resources.SavingErrors);
+                }
+            .
+            .
+        }
+        private void onButtonRestoreClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                if (CurrentElement == null || CurrentElement.CUST_SURMANE == null)
+                {
+                    Display.ShowWarning(string.Format(Properties.Resources.MustSelectToRestore, "a customer"));
+                    return;
+                }
+                if (Display.ShowMessageWithConferm(string.Format(Properties.Resources.SureToRestore, "the customer", CurrentElement.ToString()), Properties.Resources.WorningDataRestoring) == System.Windows.Forms.DialogResult.Yes)
+                {
+                    if (custBll.Restore(CurrentElement))
+                    {
+                        RefreshCustomers(true);
+                        oViewEditing.actualStatus = state.view;
+                        Display.ShowMessage(string.Format(Properties.Resources.SuccessfullyRestored, "Customer"));
+                    }
+                    else {
+                        Display.ShowMessage(string.Format(Properties.Resources.WarningNotRestored, "customer"));
+                    }
+                }
+            .
+            .
+        }
+        private void onButtonCancelClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                customerBindingSource.CancelEdit();
+                RefreshCustomers(true);
+                ViewEditing.ResetErrorMessages(ControlsToCheck);
+                oViewEditing.actualStatus = state.view;
+            .
+            .
+        }        
+        private void onButtonNewClicked(object sender, EventArgs e)
+        {
+            SetDefaultNewValue();
+        }
+        private void onButtonReloadClicked(object sender, EventArgs e)
+        {
+            RefreshCustomers(true);
+        }
+        private void onViewEditingStatusChanged(object sender, PropertyChangedEventArgs e)
+        {
+            SetGui4UserProfile();
+        }
+        #endregion        
+        #endregion
+        #region Binding
+        private void SetDefaultNewValue()
+        {
+            try
+            {
+                customerBindingSource.AddNew();
+                tcListDetail.SelectedTab = tpDetails;
+                tbName.Focus();
+                oViewEditing.actualStatus = state.insert;
+            }
+            catch (Exception ex)
+            {
+                Display.ShowError(ex.Message);
+            }
+        }
+        private void customerBindingSource_PositionChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                CurrentElement = (Customer)customerBindingSource.Current;
+                ViewEditing.ResetErrorMessages(ControlsToCheck);
+                SetGui4UserProfile();
+            }
+            catch (Exception ex)
+            {
+                Display.ShowError(ex.Message);
+            }
+            finally
+            {
+                if (oViewEditing.actualStatus != state.insert)
+                {
+                    oViewEditing.actualStatus = state.view;
+                }
+            }
+        }
+        private void animalsBindingSource_AddingNew(object sender, AddingNewEventArgs e)
+        {
+            Animal newAnim = new Animal(true);
+            newAnim.customer = new Customer(CurrentElement.CUST_ID_PK, false);
+            e.NewObject = newAnim;
+        }
+        private void treatmentsBindingSource_AddingNew(object sender, AddingNewEventArgs e)
+        {
+            Treatment newTreat = new Treatment(true);
+            Animal curAnimal = (Animal)animalsBindingSource.Current;
+            newTreat.animal = new Animal(curAnimal.ANIM_ID_PK, curAnimal.ANIM_CUST_ID, false);
+            e.NewObject = newTreat;
+        }
+        #endregion        
+```
