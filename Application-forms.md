@@ -345,3 +345,156 @@ public partial class frmCustomers : VetExample.Base.frmBaseListDetail
         }
         #endregion        
 ```
+##frmBaseSimpleEdit
+This is the frmBaseSimpleEdit form design:  
+![BaseSimpleEdit](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmBaseSimpleEdit.JPG)
+
+And this is some code:  
+```csharp
+public partial class frmBaseSimpleEdit : Form
+    {
+        #region LocalMembers
+        internal IBaseEntity CurrEl;
+        internal object[] ControlsToCheck;
+        public EventHandler SaveButtonClicked;
+        public EventHandler CancelButtonClicked;
+        #endregion
+        #region action
+        public frmBaseSimpleEdit()
+        {
+            InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!ViewEditing.CheckMandatoryField(ref ControlsToCheck))
+            {
+                Display.ShowError("Check the highlighted fields");
+                return;
+            }
+            try
+            {
+                Display.ShowWaitCursor(this, true);
+                this.Focus();
+                if (CurrEl.CurrentState != ObjectState.view)
+                {
+                    if (SaveButtonClicked != null)
+                    {
+                        SaveButtonClicked(sender, e);
+                    }
+                }
+                else {
+                    Display.ShowWarning("No changes to save");
+                }
+            }
+            catch (Exception ex)
+            {
+                Display.ShowError(ex.Message);
+            }
+            finally
+            {
+                Display.ShowWaitCursor(this, false);
+            }
+        }
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Display.ShowWaitCursor(this, true);
+                this.Focus();
+                
+                if (CancelButtonClicked != null)
+                {
+                    CancelButtonClicked(sender, e);
+                }
+            }
+            catch (Exception ex)
+            {
+                Display.ShowError(ex.Message);
+            }
+            finally
+            {
+                Display.ShowWaitCursor(this, false);
+            }
+        }
+        #endregion        
+    }
+```
+The frmAnimal form inherits from frmBaseSimpleEdit and has this appearance:  
+![AnimalForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmAnimal.JPG)
+Here some cose for customers form:  
+```csharp
+public partial class frmAnimal : VetExample.Base.frmBaseSimpleEdit
+    {
+        #region LocalMembers
+        public Animal CurrentElement
+        {
+            get { return (Animal)CurrEl; }
+            set
+            {
+                CurrEl = value;
+                animalBindingSource.DataSource = value;
+            }
+        }
+        #endregion
+        #region Gui
+        public frmAnimal()
+        {
+            Initialize();
+        }
+        private void Initialize()
+        {
+            this.InitializeComponent();
+
+            ControlsToCheck = new object[]{
+                    tbAnimalName,
+                    cbAnimalType
+                };
+            CancelButtonClicked += onCancelButtonClicked;
+            SaveButtonClicked += onSaveButtonClicked;
+            LoadAnimalType();
+        }      
+        #endregion
+        #region DataLoader
+        private void LoadAnimalType()
+        {
+            try
+            {
+                AnimalTypeBLL animTypeBll = new AnimalTypeBLL();
+                bool result = animTypeBll.GetAnimalType();
+                if (result)
+                {
+                    animalTypeBindingSource.DataSource = animTypeBll.animalTypes;
+                    cbAnimalType.Refresh();
+                }
+            }
+            catch (Exception ex)
+            {
+                Display.ShowError(ex.Message);
+            }
+        }
+        #endregion
+        #region Action
+        private void onSaveButtonClicked(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+        private void onCancelButtonClicked(object sender, EventArgs e)
+        {
+            if (CurrentElement.CurrentState != ObjectState.view)
+            {
+                if (Display.ShowMessageWithConferm("Cancel operation?", "CANCEL") == DialogResult.Yes)
+                {
+                    this.DialogResult = DialogResult.Abort;
+                    this.Close();
+                }
+            }
+            else {
+                this.DialogResult = DialogResult.Cancel;
+                this.Close();
+            }
+        }
+        #endregion        
+    }
+```
