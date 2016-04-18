@@ -14,7 +14,8 @@ In the Entity page there is description of techniques i applied.
 [Entity data model](https://github.com/cervelliriccardo/VetenaryExample/wiki/Entity-data-model)
 
 ## [**Data access layer**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Data-access-layer)  
-Layer to access the data. 
-In the Data access layer page there is description of techniques i applied.
+This is the library used to connect to database and read and write data.  
+To save code writing i realized a mechanism to add parameters at put data commands by using the base class function and an enumerator to select which fields we want to send to db.  
+In the Data access layer page there is description of techniques i applied. [Data access layer](https://github.com/cervelliriccardo/VetenaryExample/wiki/Data-access-layer)  
 ## [**Windows application**](https://github.com/cervelliriccardo/VetenaryExample/wiki/Database)
 
