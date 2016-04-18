@@ -1,3 +1,7 @@
+This is the library used to connect to database and read and write data.  
+To save code writing i realized a mechanism to add parameters at put data commands by using the base class function and an enumerator to select which fields we want to send to db.  
+Some code is following:
+
 ###BaseDAL
 ```csharp
 public enum SystemFields
