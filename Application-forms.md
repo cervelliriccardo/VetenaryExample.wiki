@@ -432,7 +432,7 @@ The frmAnimal form inherits from frmBaseSimpleEdit and has this appearance:
 
 ![AnimalForm](https://github.com/cervelliriccardo/VetenaryExample/blob/master/Wiki_image/frmAnimal.JPG)  
 
-Here some code for customers form:  
+Here some code for Animal form:  
 ```csharp
 public partial class frmAnimal : VetExample.Base.frmBaseSimpleEdit
     {
